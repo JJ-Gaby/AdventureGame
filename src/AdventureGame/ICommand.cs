@@ -16,4 +16,6 @@ public interface ICommand
 	public const string USE = "USE";
 
 	public const string OPEN = "OPEN";
+
+	public const string INTERACT = "INTERACT";
 }
