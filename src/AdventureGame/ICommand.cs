@@ -14,4 +14,6 @@ public interface ICommand
 	string DescribeInterruptedAttempt();
 
 	public const string USE = "USE";
+
+	public const string OPEN = "OPEN";
 }
