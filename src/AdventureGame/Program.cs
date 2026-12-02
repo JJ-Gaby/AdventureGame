@@ -17,6 +17,12 @@ public class Program
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
 
+		Room courtyard = new Room("Courtyard", "An open courtyard beside the dungeon entrance.");
+		entrance.Connect(WEST, courtyard);
+		archive.Connect(EAST, courtyard);
+		Door woodenDoor = new Door("Wooden Door");
+		entrance.AttachDoor(WEST, woodenDoor);
+
 		Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
 		gallery.Connect(EAST, storage);
 

@@ -1,0 +1,45 @@
+Adventure Game - Build and Run
+
+Requires the .NET 10 SDK.
+Run these commands from the repository root:
+
+  dotnet build
+  dotnet test
+  dotnet run --project src/AdventureGame
+
+The complete local game is on branch lesson-10.
+
+Winning route (start a fresh game):
+GO EAST
+TAKE LAMP
+USE LAMP
+GO NORTH
+TAKE IRON KEY
+GO SOUTH
+OPEN IRON DOOR
+GO EAST
+TAKE WEAPON
+INTERACT LEVER
+GO NORTH
+GO EAST
+TAKE POTION
+USE POTION
+USE WEAPON ON GOBLIN
+GO EAST
+OPEN TREASURE CHEST
+TAKE CHEST KEY
+OPEN TREASURE CHEST
+LOOK
+TAKE TREASURE
+
+GDD v1.7.0 additional demonstrations (each starts a fresh game):
+- Unlocked closed door: GO WEST; OPEN WOODEN DOOR; GO WEST; GO EAST; QUIT.
+- Safe dark retreat: GO EAST; GO NORTH; GO SOUTH; QUIT.
+- Another exit in unlit darkness is unsafe: GO EAST; GO NORTH; GO EAST.
+- Fatal Goblin encounter: follow the winning route through GO NORTH into Workshop,
+  then GO EAST twice without using Potion or Weapon.
+- Opening the chest does not win: follow the winning route through LOOK,
+  then QUIT without TAKE TREASURE.
+
+All other command examples and verification scenarios are in the supplied lessons
+and Game Design Document v1.7.0. Terminal scenarios require separate fresh games.
