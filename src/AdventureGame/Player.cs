@@ -19,6 +19,12 @@ public class Player
 
 	public bool TryMove(string direction, out string message)
 	{
+		return TryMove(direction, out message, out _);
+	}
+
+	public bool TryMove(string direction, out string message, out bool fatalEncounter)
+	{
+		fatalEncounter = false;
 		if (direction != NORTH && direction != SOUTH && direction != EAST && direction != WEST)
 		{
 			message = $"Unknown direction {direction}. Choose {NORTH}, {SOUTH}, {EAST}, or {WEST}.";
@@ -41,6 +47,13 @@ public class Player
 			return false;
 		}
 
+		Goblin? guard = CurrentRoom.FindGuard(direction);
+
+		if (guard is not null && guard.TryBlockPassage(this, direction, out message, out fatalEncounter))
+		{
+			return false;
+		}
+
 		ReturnDirection = direction switch
 		{
 			NORTH => SOUTH,
@@ -53,22 +66,7 @@ public class Player
 		CurrentRoom = destination;
 		message = $"You move {direction} to {CurrentRoom.Name}.";
 		return true;
-	}	public bool TryTake(string itemName, out string message)
-	{
-		Item? item = CurrentRoom.FindItem(itemName);
-
-		if (item is null)
-		{
-			message = $"There is no {itemName} in {CurrentRoom.Name}.";
-			return false;
-		}
-
-		CurrentRoom.RemoveItem(item);
-		_inventory.Add(item);
-		message = $"You take the {item.Name}.";
-		return true;
 	}
-
 	public bool TryDrop(string itemName, out string message)
 	{
 		int matchIndex = _inventory.FindIndex(item =>
@@ -91,5 +89,37 @@ public class Player
 	{
 		return _inventory.Find(item =>
 			string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
+	}
+
+	public PlayerHealth Health { get; private set; } = PlayerHealth.Healthy;
+	public bool IsDefeated => Health == PlayerHealth.Defeated;
+
+	public void Defeat()
+	{
+		Health = PlayerHealth.Defeated;
+	}
+
+	public PlayerHealth ReceiveGoblinAttack()
+	{
+		Health = Health == PlayerHealth.Healthy
+			? PlayerHealth.Wounded
+			: PlayerHealth.Defeated;
+		return Health;
+	}
+
+	public bool TryTake(string itemName, out string message)
+	{
+		Item? item = CurrentRoom.FindItem(itemName);
+
+		if (item is null)
+		{
+			message = $"There is no {itemName} in {CurrentRoom.Name}.";
+			return false;
+		}
+
+		CurrentRoom.RemoveItem(item);
+		_inventory.Add(item);
+		message = $"You take the {item.Name}.";
+		return true;
 	}
 }
