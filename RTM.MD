@@ -2,7 +2,7 @@
 
 Reference: Lesson 00 — Game Design Document (GDD) v1.7.0, revision 2026.11.30.8.
 
-Scope: the complete local `lesson-10` implementation, including the GDD v1.7.0 dungeon additions. Evidence reviewed on 2026-12-02. This matrix describes software verification, not completion of the capstone video deliverables.
+Scope: the complete published `lesson-10` implementation, including the GDD v1.7.0 dungeon additions. Gameplay evidence reviewed on 2026-12-02; fresh-clone verification completed on 2026-12-03. This matrix describes software verification, not completion of the capstone video deliverables.
 
 ## Status and verification evidence
 
@@ -51,7 +51,7 @@ Scope: the complete local `lesson-10` implementation, including the GDD v1.7.0 d
 | AGB-NFR-002 | VERIFIED | Command grammar messages, domain `out message` results, guarded room/inventory display, defeat and victory feedback. `GrueCommandTests`; C01–C19. | Success, ordinary rejection, intentional defeat, and voluntary termination produce explanatory feedback. |
 | AGB-NFR-003 | VERIFIED | `NormalizeInput`, `ICommand.HasValidArguments`, `UseCommand.TryParseArguments`, domain validation. `InputTests`, `ItemUseTests`, `GrueCommandTests`; C09–C10, C16–C19. | Unknown verbs, malformed commands, unavailable targets, casing, and EOF do not cause unexpected crashes. Intentional Grue defeat is distinguished from an input error. |
 | AGB-NFR-004 | VERIFIED | Deterministic `Program.Main` setup; [BUILD.txt](BUILD.txt) routes; `GrueCommandTests`; C01–C19. | Separate repeatable runs cover victory, defeat, light/retreat, interaction, persistence, and quitting. Recording the capstone demonstrations remains a separate delivery task. |
-| AGB-NFR-005 | PARTIAL | [AdventureGame.slnx](AdventureGame.slnx), [.gitignore](.gitignore), application/test projects, [README.MD](README.MD), [BUILD.txt](BUILD.txt); observed local build and test results above. | Local buildability is verified and README instructions cover clone, restore, build, test, run, and publish. A clean-clone verification of the final submitted revision and publication of local `lesson-10` remain pending. |
+| AGB-NFR-005 | VERIFIED | [AdventureGame.slnx](AdventureGame.slnx), [.gitignore](.gitignore), application/test projects, [README.MD](README.MD), [BUILD.txt](BUILD.txt); observed local build and test results above. | README instructions cover clone, restore, build, test, run, and publish. Fresh GitHub clone of `lesson-10` revision `22b3725` verified on 2026-12-03: restore succeeded, build had 0 warnings/errors, 99 tests passed, and console startup/QUIT completed normally. |
 | AGB-NFR-006 | VERIFIED | `ICommand.DescribeInterruptedAttempt` implementations, central Grue defeat message. `GrueCommandTests.InterruptedCommands_KeepTheirNarrationAndSkipNormalEffects`; C03, C06–C07, C09. | Narration depends on the attempted command, conceals hidden contents, and does not report the interrupted operation's normal success or failure. |
 
 ## Additional console evidence
@@ -84,5 +84,5 @@ These are the 19 observed passing scenarios run against the final local game on 
 
 - C06 and C07 verify unsafe DROP, not TAKE/USE of an already dropped off Lamp. Those later commands never execute. Code inspection of the central Grue branch confirms there is no exception for taking or using an uncarried off Lamp; a dedicated runtime check of that initial state is not claimed here.
 - The matrix covers all **36 stable GDD identifiers**. VERIFIED means supported by the cited evidence, not that every possible state or optional exercise has been exhaustively tested.
-- `RTM.MD` and `README.MD` provide the capstone-requested matrix and reproduction instructions. The final public source revision, a reproducible clean clone/build/test/run demonstration, and two accessible captioned videos remain separate delivery tasks.
-- The local `lesson-10` work has not been pushed, as requested. No claim is made that the current public `main` branch contains the complete game.
+- `RTM.MD` and `README.MD` provide the capstone-requested matrix and reproduction instructions. Publication and fresh-clone verification are complete. Two accessible captioned videos, including a recorded reproducibility demonstration, remain separate delivery tasks.
+- `lesson-10` is published on GitHub. A clean clone of revision `22b3725` passed restore, build, all 99 tests, and console startup/QUIT on 2026-12-03. Later documentation-only commits record those results. The public `main` branch still contains the Lesson 01 checkpoint.

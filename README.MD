@@ -12,9 +12,9 @@ Run `dotnet --version` to check the installed SDK.
 
 ## Version and publication status
 
-The complete game is on **`lesson-10`**. This branch currently remains local at the owner's request. GitHub has the completed work through `lesson-09`; `main` retains the Lesson 01 checkpoint.
+The complete game, README, and requirements matrix are published on **`lesson-10`**. Use that branch for the capstone. `main` retains the Lesson 01 checkpoint.
 
-The fresh-clone instructions below require `lesson-10` to be published first. They do not describe the current contents of `main` as the finished game.
+The fresh-clone instructions below explicitly select `lesson-10`; the default `main` branch is not the finished game.
 
 ## Build, test, and run an existing local checkout
 
@@ -32,7 +32,7 @@ The game starts in the lit Entrance. Enter one command per prompt. `QUIT` ends t
 
 ## Reproduce from a fresh clone
 
-After `lesson-10` is published, use a new destination directory:
+Use a new destination directory:
 
 ```sh
 git clone --branch lesson-10 https://github.com/JJ-Gaby/AdventureGame.git AdventureGame-capstone
@@ -43,7 +43,7 @@ dotnet test AdventureGame.slnx --no-build
 dotnet run --project src/AdventureGame/AdventureGame.csproj --no-build
 ```
 
-A clean clone of the final remote revision has not yet been verified because that revision has not been pushed.
+Verified on 2026-12-03 from a fresh GitHub clone of revision `22b3725`: restore succeeded, build completed with 0 warnings and 0 errors, all 99 tests passed, and the game started and exited normally with QUIT. Subsequent changes recording this verification affect documentation only.
 
 ## Publish a runnable build
 
@@ -138,10 +138,10 @@ These examples complement the full GDD baseline checklist; they do not replace t
 - [RTM.MD](RTM.MD): all 36 stable GDD requirements, implementation references, observed evidence, and remaining delivery checks.
 - `.gitignore`: excludes build output and local IDE files from version control.
 
-The final gameplay implementation was verified on 2026-12-02: **99 tests passed**, with **0 failures** and **0 skips**, and **19 additional console scenarios passed**. The local build completed with **0 warnings and 0 errors**. See RTM.MD for the exact commands, environment caveat, and evidence limits. These results are not a claim that the final remote revision has already passed a clean-clone demonstration.
+The final gameplay implementation was verified on 2026-12-02: **99 tests passed**, with **0 failures** and **0 skips**, and **19 additional console scenarios passed**. The local build completed with **0 warnings and 0 errors**. See RTM.MD for the exact commands, environment caveat, and evidence limits. A fresh GitHub clone was additionally verified on 2026-12-03 using the restore/build/test/run commands above, with the same 99 passing tests and no build warnings or errors.
 
 The game uses private state and controlled operations, concrete Item inheritance with virtual use overrides, and the `ICommand`, `IOpenable`, and `IInteractable` interfaces. Each lesson has an incremental commit checkpoint. The optional bonus MAP command is not implemented.
 
 ## Capstone submission status
 
-The final source branch still needs publication and a fresh-clone verification. The capstone also requires a 5–7 minute demonstration video and a 10–15 minute code-walkthrough video, with accessible links and reviewed captions. The walkthrough must show the student's face, explain OOP concepts, and trace two non-QUIT command lifecycles without reading a script. No video links have been supplied yet.
+The complete source branch is published and its fresh-clone restore/build/test/run verification is complete. The capstone still requires a 5–7 minute demonstration video and a 10–15 minute code-walkthrough video, with accessible links and reviewed captions. The walkthrough must show the student's face, explain OOP concepts, and trace two non-QUIT command lifecycles without reading a script. No video links have been supplied yet.

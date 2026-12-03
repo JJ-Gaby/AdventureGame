@@ -7,7 +7,7 @@ Run these commands from the repository root:
   dotnet test
   dotnet run --project src/AdventureGame
 
-The complete local game is on branch lesson-10.
+The complete game is published on GitHub branch lesson-10.
 
 Winning route (start a fresh game):
 GO EAST
