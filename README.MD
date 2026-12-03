@@ -141,7 +141,3 @@ These examples complement the full GDD baseline checklist; they do not replace t
 The final gameplay implementation was verified on 2026-12-02: **99 tests passed**, with **0 failures** and **0 skips**, and **19 additional console scenarios passed**. The local build completed with **0 warnings and 0 errors**. See RTM.MD for the exact commands, environment caveat, and evidence limits. A fresh GitHub clone was additionally verified on 2026-12-03 using the restore/build/test/run commands above, with the same 99 passing tests and no build warnings or errors.
 
 The game uses private state and controlled operations, concrete Item inheritance with virtual use overrides, and the `ICommand`, `IOpenable`, and `IInteractable` interfaces. Each lesson has an incremental commit checkpoint. The optional bonus MAP command is not implemented.
-
-## Capstone submission status
-
-The complete source branch is published and its fresh-clone restore/build/test/run verification is complete. The capstone still requires a 5–7 minute demonstration video and a 10–15 minute code-walkthrough video, with accessible links and reviewed captions. The walkthrough must show the student's face, explain OOP concepts, and trace two non-QUIT command lifecycles without reading a script. No video links have been supplied yet.
